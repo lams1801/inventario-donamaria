@@ -635,7 +635,7 @@ header:after{content:"";position:absolute;inset:0;background:repeating-linear-gr
 .field2 .field{flex:1}
 .sec-input{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px;font-weight:600;color:var(--ink);outline:none;margin-bottom:10px;background:#f7f9fd;font-family:inherit}
 .sec-input:focus{border-color:var(--navy);background:#fff}
-.hint-box{background:linear-gradient(165deg,#f7f9fc,#f2f6fc);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:12px;color:var(--muted);line-height:1.55;margin-bottom:14px}
+.verbox{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:10.5px;color:var(--faint);font-weight:600}.verbox b{color:var(--muted)}.verbtn{background:linear-gradient(160deg,#fff,#f4f7fc);border:1px solid var(--line);border-radius:10px;padding:7px 12px;font-family:inherit;font-size:10.5px;font-weight:800;color:var(--navy2);cursor:pointer;white-space:nowrap}.verbtn:active{background:#e9eef7}.hint-box{background:linear-gradient(165deg,#f7f9fc,#f2f6fc);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:12px;color:var(--muted);line-height:1.55;margin-bottom:14px}
 .hint-box b{color:var(--navy2)}
 .kv{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #f0f3f8;font-size:13px}
 .kv:last-child{border-bottom:none}
@@ -933,6 +933,10 @@ header:after{content:"";position:absolute;inset:0;background:repeating-linear-gr
   <div class="modal">
     <div class="mhdr"><h3>Opciones</h3><button class="mclose" onclick="hideModal('menuModal')">✕</button></div>
     <div class="mcontent">
+      <div class="verbox" style="margin-top:0;padding-top:0;border-top:none;margin-bottom:12px">
+        <span>Versión <b>3</b> · hoja de pedido simple · 10/11/2026</span>
+        <button class="verbtn" onclick="actualizarApp()">Actualizar ahora</button>
+      </div>
       <div class="big-actions">
         <button class="ba-primary" onclick="showPedidoList()"><span class="em">🛒</span><span>Ver lista de pedido<small>Todo lo que está por debajo del mínimo</small></span></button>
         <button class="ba-sec" onclick="exportBackup()"><span class="em">💾</span><span>Guardar copia de seguridad<small>Descarga un archivo con productos y cantidades</small></span></button>
@@ -3327,6 +3331,7 @@ function moveEditing(delta) {
 }
 
 /* ---------- menu / info ---------- */
+function actualizarApp() { var u = location.pathname + "?v=" + Date.now(); try { location.replace(u); } catch (e) { location.reload(); } }
 function openMenu() { showModal('menuModal'); }
 function showInfo() {
   var c = conta();
