@@ -710,7 +710,7 @@ header:after{content:"";position:absolute;inset:0;background:repeating-linear-gr
   .loc .n{font-size:9px;letter-spacing:.2px}
   .loc .c{font-size:7.5px;margin-top:1px}
   .tabs{padding:0 12px 10px;gap:5px}
-  .tab{padding:7px 14px;font-size:10px;letter-spacing:.4px}
+  .tab{padding:7px 7px;font-size:9.2px;letter-spacing:.2px;flex:1;text-align:center}
   .wrap{padding:12px 10px 0}
 
   .meta{padding:11px;gap:8px;border-radius:15px;margin-bottom:11px}
@@ -776,6 +776,30 @@ header:after{content:"";position:absolute;inset:0;background:repeating-linear-gr
   .row:before{display:none}
 }
 
+
+/* ---------- hoja «Pedido de Eventos» ---------- */
+.ev-sheet{background:linear-gradient(170deg,#fff,#fcfdff);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;margin-bottom:14px}
+.ev-head{padding:15px 16px 11px;background:linear-gradient(180deg,#f5f8fd,#eef3fb);border-bottom:1px solid var(--line)}
+.ev-title{font-size:15px;font-weight:800;color:var(--navy2);letter-spacing:.3px;text-transform:uppercase}
+.ev-sub{font-size:10.5px;color:var(--muted);margin-top:4px;line-height:1.45}
+.ev-cols{display:flex;justify-content:space-between;padding:8px 16px;font-size:8px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--faint);background:#f9fbfe;border-bottom:1px solid var(--line)}
+.ev-row{display:flex;align-items:center;gap:8px;padding:6px 10px 6px 16px;border-bottom:1px solid #f1f5fb}
+.ev-nm{flex:1;min-width:0;font-size:13.5px;font-weight:700;color:var(--text);line-height:1.3;overflow-wrap:anywhere;padding:4px 0}
+.ev-addrow{display:flex;align-items:center;gap:8px;padding:10px 10px 12px 16px;background:#f9fbfe}
+.ev-newname{flex:1;min-width:0;border:1px dashed #c9d6ea;background:#fff;border-radius:8px;padding:7px 8px;font-family:inherit;font-size:13px;font-weight:600;color:var(--text);outline:none}
+.ev-newname:focus{border-style:solid;border-color:var(--navy)}
+.ev-qty{width:104px;flex:0 0 104px;border:1px solid #e6ecf6;background:#f7f9fd;border-radius:10px;padding:8px 8px;text-align:center;font-family:inherit;font-size:14px;font-weight:800;color:var(--navy2);outline:none}
+.ev-qty:focus{border-color:var(--navy);background:#fff;box-shadow:0 0 0 3px rgba(26,39,68,.08)}
+.ev-qty::placeholder{color:var(--faint);font-weight:600}
+.ev-del{flex-shrink:0;width:28px!important;height:28px!important}
+@media(max-width:760px){
+  .ev-row{padding:6px 8px 6px 11px;gap:6px}
+  .ev-nm{font-size:13px}
+  .ev-addrow{padding:9px 8px 11px 11px}
+  .ev-qty{width:86px;flex-basis:86px;padding:8px 5px;font-size:13px}
+  .ev-del{width:26px!important;height:26px!important}
+}
+
 </style>
 </head>
 <body>
@@ -799,6 +823,7 @@ header:after{content:"";position:absolute;inset:0;background:repeating-linear-gr
   <div class="tabs">
     <button class="tab on" data-mode="existencias" onclick="setMode('existencias')">Existencias</button>
     <button class="tab" data-mode="rapido" onclick="setMode('rapido')">Pedido rápido</button>
+    <button class="tab" data-mode="evento" onclick="setMode('evento')">Pedido eventos</button>
   </div>
 </header>
 
@@ -934,7 +959,7 @@ header:after{content:"";position:absolute;inset:0;background:repeating-linear-gr
     <div class="mhdr"><h3>Opciones</h3><button class="mclose" onclick="hideModal('menuModal')">✕</button></div>
     <div class="mcontent">
       <div class="verbox" style="margin-top:0;padding-top:0;border-top:none;margin-bottom:12px">
-        <span>Versión <b>3</b> · hoja de pedido simple · 10/11/2026</span>
+        <span>Versión <b>4</b> · pedido simple + Pedido de eventos · 14/12/2026</span>
         <button class="verbtn" onclick="actualizarApp()">Actualizar ahora</button>
       </div>
       <div class="big-actions">
@@ -2996,6 +3021,7 @@ function sectionHtml(sec, si) {
 }
 
 function renderInventory() {
+  if (state.mode === 'evento') { renderEvento(); return; }
   var secs = sectionsOf();
   var h = '';
   var any = false;
@@ -3022,6 +3048,12 @@ function renderStats() {
 }
 
 function renderActionBar() {
+  if (state.mode === 'evento') {
+    $('actionBar').innerHTML =
+      '<button class="abtn pdf" onclick="eventoPDF()">📄 PDF Pedido Eventos</button>'
+      + '<button class="abtn cl" onclick="vaciarEvento()">Limpiar</button>';
+    return;
+  }
   var n = needsOrderList().length;
   var hoy = pendientesHoy();
   $('actionBar').innerHTML =
@@ -3032,15 +3064,22 @@ function renderActionBar() {
 }
 
 function renderAll() {
+  var ev = state.mode === 'evento';
   renderLocbar();
   renderTabs();
   renderInventory();
   renderStats();
   renderActionBar();
+  ['.stats', '.legend', '.diastrip', '.addsec', '.nota'].forEach(function (sel) {
+    var el = document.querySelector(sel);
+    if (el) el.style.display = ev ? 'none' : '';
+  });
+  var qb = $('quickBanner');
+  if (qb) qb.style.display = (state.mode === 'rapido') ? 'block' : 'none';
   var sub = $('hdrSub');
   if (sub) {
     var estrecho = window.innerWidth <= 760;
-    sub.textContent = estrecho ? locName() : 'Inventario · ' + locName();
+    sub.textContent = ev ? 'Pedido de eventos' : (estrecho ? locName() : 'Inventario · ' + locName());
   }
   $('nota').value = state.meta.nota || '';
   $('realizadoPor').value = state.meta.realizadoPor || '';
@@ -3389,7 +3428,8 @@ function exportBackup() {
     fecha: new Date().toISOString(),
     catalogo: state.catalog,
     valores: state.values,
-    meta: state.meta
+    meta: state.meta,
+    evento: (typeof eventoItems !== 'undefined' && eventoItems) ? eventoItems : null
   };
   var name = 'inventario-donamaria-copia-' + todayISO() + '.json';
   var blob = new Blob([JSON.stringify(payload, null, 1)], { type: 'application/json' });
@@ -3424,6 +3464,7 @@ function importBackup(input) {
       state.catalog = cat;
       state.values = (payload.valores && typeof payload.valores === 'object') ? payload.valores : {};
       state.meta = payload.meta && typeof payload.meta === 'object' ? payload.meta : { realizadoPor: '', nota: '' };
+      if (payload.evento && Array.isArray(payload.evento)) { eventoItems = payload.evento.map(function (x) { return { n: String(x && x.n || ''), q: String(x && x.q || '') }; }); eventoGuardar(); }
       if (!state.catalog.some(function (l) { return l.id === state.loc; })) state.loc = state.catalog[0].id;
       saveCatalog(); saveValues(); saveMeta();
       renderAll();
@@ -3697,6 +3738,188 @@ function generatePDFDia() {
   setTimeout(function () { generatePDF(true, { dia: state.diaSel, titulo: 'PEDIDO · ' + nombreDia(state.diaSel).toUpperCase() }); }, 150);
 }
 /* ---------- PDF ---------- */
+
+/* ---------- hoja «Pedido de Eventos» ---------- */
+var EV_KEY = 'dm_pedido_eventos_v1';
+var EVENTO_DEF = [
+  'Almendritas fritas',
+  'Jamón ibérico de bellota',
+  'Gildas de anchoa',
+  'Selección de quesos andaluces',
+  'Cazuelita de salpicón de marisco',
+  'Hummus con crudité de verduras',
+  'Chicharrón de Cádiz con mojo picón',
+  'Tosta de salmón marinado y aguacate',
+  'Cucharita de parmentier y pulpo',
+  'Risotto de setas y parmesano',
+  'Trompetas de langostinos',
+  'Wok de pollo y verduras',
+  'Brioche de carrillada',
+  'Adobito sevillano',
+  'Gyozas de pato',
+  'Minipastelitos',
+  'Bodega: cervezas, vinos, refrescos…'
+];
+var eventoItems = null;
+function eventoLoad() {
+  if (eventoItems) return;
+  try {
+    var raw = localStorage.getItem(EV_KEY);
+    if (raw) {
+      var a = JSON.parse(raw);
+      if (Array.isArray(a)) {
+        eventoItems = a.map(function (x) { return { n: String(x && x.n || ''), q: String(x && x.q || '') }; });
+        return;
+      }
+    }
+  } catch (e) {}
+  eventoItems = EVENTO_DEF.map(function (n) { return { n: n, q: '' }; });
+}
+function eventoGuardar() {
+  try { localStorage.setItem(EV_KEY, JSON.stringify(eventoItems)); } catch (e) {}
+}
+function renderEvento() {
+  eventoLoad();
+  var h = '<div class="ev-sheet">';
+  h += '<div class="ev-head"><div class="ev-title">Pedido de eventos</div>'
+    + '<div class="ev-sub">Escribe la cantidad de cada ingrediente a la derecha. Las líneas sin cantidad no salen en el PDF.</div></div>';
+  h += '<div class="ev-cols"><span>Ingrediente</span><span>Cantidad</span></div>';
+  eventoItems.forEach(function (it, i) {
+    h += '<div class="ev-row" data-i="' + i + '">'
+      + '<div class="ev-nm">' + esc(it.n) + '</div>'
+      + '<input class="ev-qty" type="text" value="' + esc(it.q) + '" placeholder="Cantidad" aria-label="Cantidad de ' + esc(it.n) + '" oninput="onEvento(' + i + ')">'
+      + '<button class="ico-btn warn ev-del" onclick="delEvento(' + i + ')" title="Quitar línea">✕</button>'
+      + '</div>';
+  });
+  h += '<div class="ev-addrow">'
+    + '<input id="evNewName" class="ev-newname" type="text" placeholder="Otro ingrediente..." aria-label="Nuevo ingrediente">'
+    + '<input id="evNewQty" class="ev-qty" type="text" placeholder="Cantidad" aria-label="Cantidad del nuevo ingrediente">'
+    + '<button class="ico-btn" onclick="addEvento()" title="Añadir ingrediente">+</button>'
+    + '</div>';
+  h += '</div>';
+  $('inventory').innerHTML = h;
+}
+function onEvento(i) {
+  var row = document.querySelector('.ev-row[data-i="' + i + '"]');
+  if (!row || !eventoItems[i]) return;
+  eventoItems[i].q = row.querySelector('.ev-qty').value;
+  eventoGuardar();
+}
+function addEvento() {
+  var nm = $('evNewName'), qt = $('evNewQty');
+  if (!nm) return;
+  var nombre = (nm.value || '').trim();
+  if (!nombre) { toast('Escribe el nombre del ingrediente'); nm.focus(); return; }
+  eventoLoad();
+  eventoItems.push({ n: nombre, q: (qt && qt.value || '').trim() });
+  eventoGuardar();
+  renderEvento();
+  var inp = $('evNewName');
+  if (inp) inp.focus();
+}
+function delEvento(i) {
+  eventoLoad();
+  eventoItems.splice(i, 1);
+  eventoGuardar();
+  renderEvento();
+}
+function vaciarEvento() {
+  eventoLoad();
+  eventoItems.forEach(function (it) { it.q = ''; });
+  eventoGuardar();
+  renderEvento();
+  toast('Cantidades vaciadas');
+}
+function eventoPDF() {
+  if (typeof window.jspdf === 'undefined' || !window.jspdf.jsPDF) {
+    toast('No se ha podido cargar el generador de PDF');
+    return;
+  }
+  eventoLoad();
+  var rows = eventoItems.filter(function (it) { return String(it.q || '').trim() !== ''; });
+  if (!rows.length) { toast('Escribe al menos una cantidad'); return; }
+
+  var doc = new window.jspdf.jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+  var W = doc.internal.pageSize.getWidth();
+  var H = doc.internal.pageSize.getHeight();
+  var M = 16;
+  var y = 16;
+  var navy = [26, 39, 68], gold = [201, 168, 76], muted = [90, 106, 138], line = [221, 227, 239], faint = [147, 161, 186];
+
+  if (typeof logoHotelB64 === 'string' && logoHotelB64.length > 20) {
+    try { doc.addImage('data:image/png;base64,' + logoHotelB64, 'PNG', W - M - 33, 10, 33, 20); } catch (e) {}
+  }
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(17);
+  doc.setTextColor(navy[0], navy[1], navy[2]);
+  doc.text('PEDIDO DE EVENTOS', M, 20);
+
+  doc.setFontSize(10.5);
+  doc.setTextColor(gold[0], gold[1], gold[2]);
+  doc.text('DOÑA MARÍA HOTEL', M, 27);
+
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(8.6);
+  doc.setTextColor(muted[0], muted[1], muted[2]);
+  var quien = ($('realizadoPor').value || '').trim();
+  doc.text('Fecha: ' + fechaLarga($('fecha').value || todayISO()) + (quien ? '   ·   Realizado por: ' + quien : ''), M, 33);
+
+  doc.setDrawColor(gold[0], gold[1], gold[2]);
+  doc.setLineWidth(0.7);
+  doc.line(M, 36, W - M, 36);
+  y = 46;
+
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(7);
+  doc.setTextColor(faint[0], faint[1], faint[2]);
+  doc.text('INGREDIENTE', M, y);
+  doc.text('CANTIDAD', W - M, y, { align: 'right' });
+  y += 2.6;
+  doc.setDrawColor(line[0], line[1], line[2]);
+  doc.setLineWidth(0.3);
+  doc.line(M, y, W - M, y);
+  y += 6.5;
+
+  function salto(needed) {
+    if (y + needed > H - 18) { doc.addPage(); y = 20; }
+  }
+  function recorta(txt, maxw) {
+    var s = String(txt);
+    if (doc.getTextWidth(s) <= maxw) return s;
+    while (s.length > 3 && doc.getTextWidth(s + '…') > maxw) s = s.slice(0, -1);
+    return s + '…';
+  }
+
+  rows.forEach(function (r) {
+    salto(8);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(10.5);
+    doc.setTextColor(navy[0], navy[1], navy[2]);
+    doc.text(recorta(r.n, W - 2 * M - 40), M, y);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(11.5);
+    doc.text(String(r.q), W - M, y, { align: 'right' });
+    y += 2.6;
+    doc.setDrawColor(241, 245, 251);
+    doc.setLineWidth(0.2);
+    doc.line(M, y, W - M, y);
+    y += 5.4;
+  });
+
+  var totalPag = doc.internal.getNumberOfPages();
+  for (var pg = 1; pg <= totalPag; pg++) {
+    doc.setPage(pg);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(7);
+    doc.setTextColor(170, 180, 196);
+    doc.text('Doña María Hotel · Pedido de Eventos', M, H - 8);
+    doc.text('Página ' + pg + ' de ' + totalPag, W - M, H - 8, { align: 'right' });
+  }
+
+  var fn = 'pedido-eventos-' + ($('fecha').value || todayISO()) + '.pdf';
+  try { doc.save(fn); toast('PDF del pedido de eventos generado'); } catch (e) { toast('No se pudo guardar el PDF'); }
+}
+
 /* Hoja de pedido: solo familia, nombre y cantidad */
 function generatePDFPedido(filtro) {
   var doc = new window.jspdf.jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
