@@ -846,7 +846,6 @@ header:after{content:"";position:absolute;inset:0;background:repeating-linear-gr
     <span><i class="dot crit"></i><span class="lg-full">En «pedir cuando» o por debajo: hay que pedir</span><span class="lg-short">Pedir</span></span>
   </div>
 
-  <div class="diastrip">📅 Pedidos: <b>domingo → lunes</b> y <b>miércoles → jueves</b>. Todos los productos van en los dos pedidos.</div>
 
   <div id="quickBanner" style="display:none">
     <div class="qbanner">
@@ -959,7 +958,7 @@ header:after{content:"";position:absolute;inset:0;background:repeating-linear-gr
     <div class="mhdr"><h3>Opciones</h3><button class="mclose" onclick="hideModal('menuModal')">✕</button></div>
     <div class="mcontent">
       <div class="verbox" style="margin-top:0;padding-top:0;border-top:none;margin-bottom:12px">
-        <span>Versión <b>5</b> · Terraza añadida · 20/12/2026</span>
+        <span>Versión <b>6</b> · PDF de inventario actualizado · 21/12/2026</span>
         <button class="verbtn" onclick="actualizarApp()">Actualizar ahora</button>
       </div>
       <div class="big-actions">
@@ -5474,7 +5473,7 @@ function renderAll() {
   renderInventory();
   renderStats();
   renderActionBar();
-  ['.stats', '.legend', '.diastrip', '.addsec', '.nota'].forEach(function (sel) {
+  ['.stats', '.legend', '.addsec', '.nota'].forEach(function (sel) {
     var el = document.querySelector(sel);
     if (el) el.style.display = ev ? 'none' : '';
   });
@@ -6477,8 +6476,8 @@ function generatePDF(soloPedido, filtro) {
   var sections = sectionsOf();
   var totalPedido = 0;
   var nLineas = 0;
-  /* columnas: producto | hay | min | pedir cuando | dia | pedir | estado */
-  var CX = { hay: 76, min: 91, pcu: 108, dia: 128, pedir: 155, est: 171 };
+  /* columnas: producto | existencias | min. exist. | pedir cuando | pedir */
+  var CX = { ex: 100, min: 125, pcu: 149, pedir: 173 };
 
   function salto(needed) {
     if (y + needed > H - 18) {
@@ -6529,12 +6528,10 @@ function generatePDF(soloPedido, filtro) {
     doc.setFontSize(6.2);
     doc.setTextColor(faint[0], faint[1], faint[2]);
     doc.text('PRODUCTO', M + 2, y);
-    doc.text('HAY', M + CX.hay, y, { align: 'center' });
-    doc.text('MÍN', M + CX.min, y, { align: 'center' });
+    doc.text('EXISTENCIAS', M + CX.ex, y, { align: 'center' });
+    doc.text('MIN. EXIST.', M + CX.min, y, { align: 'center' });
     doc.text('PEDIR CUANDO', M + CX.pcu, y, { align: 'center' });
-    doc.text('DÍA DE PEDIDO', M + CX.dia, y, { align: 'center' });
-    doc.text('A PEDIR', M + CX.pedir, y, { align: 'center' });
-    doc.text('ESTADO', M + CX.est, y, { align: 'center' });
+    doc.text('PEDIR', M + CX.pedir, y, { align: 'center' });
     y += 2.4;
     doc.setDrawColor(line[0], line[1], line[2]);
     doc.setLineWidth(0.25);
@@ -6543,20 +6540,25 @@ function generatePDF(soloPedido, filtro) {
 
     rows.forEach(function (r) {
       salto(6.4);
+      /* color de la fila: rosa/rojo si está crítico, amarillo si está bajo */
+      if (r.st === 'danger' || r.st === 'warn') {
+        var fondo = r.st === 'danger' ? [253, 232, 232] : [255, 245, 219];
+        var barra = r.st === 'danger' ? red : orange;
+        doc.setFillColor(fondo[0], fondo[1], fondo[2]);
+        doc.rect(M, y - 3.9, W - 2 * M, 5.6, 'F');
+        doc.setFillColor(barra[0], barra[1], barra[2]);
+        doc.rect(M, y - 3.9, 1.1, 5.6, 'F');
+      }
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(7.7);
       doc.setTextColor(navy[0], navy[1], navy[2]);
-      doc.text(recorta(r.p.n, 65), M + 2, y);
+      doc.text(recorta(r.p.n, 74), M + 2, y);
 
       doc.setTextColor(muted[0], muted[1], muted[2]);
-      doc.text(r.stock === null ? '—' : fmt(r.stock), M + CX.hay, y, { align: 'center' });
+      doc.text(r.stock === null ? '—' : fmt(r.stock), M + CX.ex, y, { align: 'center' });
       doc.text(num(r.p.min) > 0 ? fmt(r.p.min) : '—', M + CX.min, y, { align: 'center' });
       doc.setTextColor(138, 100, 18);
       doc.text(num(r.p.pedir) > 0 ? fmt(r.p.pedir) : (num(r.p.min) > 0 ? fmt(num(r.p.min) / 2) : '—'), M + CX.pcu, y, { align: 'center' });
-      doc.setFontSize(6.2);
-      doc.setTextColor(blue[0], blue[1], blue[2]);
-      doc.text(recorta(cicloDe(r.p.dias) === 'AMBOS' ? diaCorto(r.p.dias) : (diaCorto(r.p.dias) ? diaCorto(r.p.dias) + ' → ' + llegaDe(r.p.dias) : '—'), 30), M + CX.dia, y, { align: 'center' });
-      doc.setFontSize(7.7);
 
       doc.setFont('helvetica', 'bold');
       if (r.qty) {
@@ -6567,12 +6569,6 @@ function generatePDF(soloPedido, filtro) {
         doc.setTextColor(faint[0], faint[1], faint[2]);
         doc.text('—', M + CX.pedir, y, { align: 'center' });
       }
-
-      var col = r.st === 'danger' ? red : r.st === 'warn' ? orange : green;
-      var eti = r.st === 'danger' ? 'CRÍTICO' : r.st === 'warn' ? 'BAJO' : 'OK';
-      doc.setTextColor(col[0], col[1], col[2]);
-      doc.setFontSize(6.6);
-      doc.text(eti, M + CX.est, y, { align: 'center' });
 
       doc.setDrawColor(240, 243, 248);
       doc.setLineWidth(0.2);
