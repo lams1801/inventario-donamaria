@@ -959,7 +959,7 @@ header:after{content:"";position:absolute;inset:0;background:repeating-linear-gr
     <div class="mhdr"><h3>Opciones</h3><button class="mclose" onclick="hideModal('menuModal')">✕</button></div>
     <div class="mcontent">
       <div class="verbox" style="margin-top:0;padding-top:0;border-top:none;margin-bottom:12px">
-        <span>Versión <b>4</b> · pedido simple + Pedido de eventos · 14/12/2026</span>
+        <span>Versión <b>5</b> · Terraza añadida · 20/12/2026</span>
         <button class="verbtn" onclick="actualizarApp()">Actualizar ahora</button>
       </div>
       <div class="big-actions">
@@ -2654,6 +2654,2151 @@ var DEFAULT_DATA = [
     ]
    }
   ]
+ },
+ {
+  "id": "terraza",
+  "name": "Terraza",
+  "sections": [
+   {
+    "id": "cervezas",
+    "name": "CERVEZAS",
+    "products": [
+     {
+      "id": "t001",
+      "n": "Heineken 1/3",
+      "min": 4,
+      "pedir": 3,
+      "dias": "AMBOS",
+      "nota": "Unidad: cajas",
+      "cajas": 0
+     },
+     {
+      "id": "t002",
+      "n": "Cruzcampo Especial 1/3",
+      "min": 2,
+      "pedir": 1,
+      "dias": "AMBOS",
+      "nota": "Unidad: cajas",
+      "cajas": 0
+     },
+     {
+      "id": "t003",
+      "n": "Heineken 1/3 0,0%",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "Unidad: cajas",
+      "cajas": 0
+     },
+     {
+      "id": "t004",
+      "n": "El Águila sin filtrar",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "Unidad: cajas",
+      "cajas": 0
+     },
+     {
+      "id": "t005",
+      "n": "Paulaner",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "Unidad: cajas",
+      "cajas": 0
+     },
+     {
+      "id": "t006",
+      "n": "Sidra Ladrón de Manzana 1/3",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "Unidad: cajas",
+      "cajas": 0
+     }
+    ]
+   },
+   {
+    "id": "cavas-y-champagne",
+    "name": "CAVAS Y CHAMPAGNE",
+    "products": [
+     {
+      "id": "t007",
+      "n": "Cava Benjamín",
+      "min": 24,
+      "pedir": 23,
+      "dias": "AMBOS",
+      "nota": "Unidad: botellas",
+      "cajas": 0
+     },
+     {
+      "id": "t008",
+      "n": "Cava Rosado Semiseco Castell",
+      "min": 5,
+      "pedir": 4,
+      "dias": "AMBOS",
+      "nota": "Unidad: cajas",
+      "cajas": 0
+     },
+     {
+      "id": "t009",
+      "n": "Cava Brut Raimat",
+      "min": 5,
+      "pedir": 4,
+      "dias": "AMBOS",
+      "nota": "Unidad: cajas",
+      "cajas": 0
+     },
+     {
+      "id": "t010",
+      "n": "Dom Perignon",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "Unidad: botellas",
+      "cajas": 0
+     },
+     {
+      "id": "t011",
+      "n": "Cava Rosado Codorniu",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "Unidad: cajas",
+      "cajas": 0
+     },
+     {
+      "id": "t012",
+      "n": "Moet",
+      "min": 3,
+      "pedir": 2,
+      "dias": "AMBOS",
+      "nota": "Unidad: botellas",
+      "cajas": 0
+     },
+     {
+      "id": "t013",
+      "n": "Prosecco Cinzano",
+      "min": 3,
+      "pedir": 2,
+      "dias": "AMBOS",
+      "nota": "Unidad: cajas",
+      "cajas": 0
+     }
+    ]
+   },
+   {
+    "id": "brandy",
+    "name": "BRANDY",
+    "products": [
+     {
+      "id": "t014",
+      "n": "Gran Duque de Alba",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t015",
+      "n": "Carlos I",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t016",
+      "n": "Lepanto",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     }
+    ]
+   },
+   {
+    "id": "cocteleria-pures-siropes",
+    "name": "COCTELERÍA, PURÉS, SIROPES",
+    "products": [
+     {
+      "id": "t017",
+      "n": "Puré Fresa",
+      "min": 7,
+      "pedir": 6,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t018",
+      "n": "Puré Fruta de la Pasión",
+      "min": 7,
+      "pedir": 6,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t019",
+      "n": "Puré Mango",
+      "min": 7,
+      "pedir": 6,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t020",
+      "n": "Sirope Alabahaca",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t021",
+      "n": "Sirope Vainilla",
+      "min": 2,
+      "pedir": 1,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t022",
+      "n": "Sirope Avellana Tostada",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t023",
+      "n": "Sirope Orgeat",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t024",
+      "n": "Sirope de Rosas",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t025",
+      "n": "Sirope Mango Picante",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t026",
+      "n": "Sirope Azúcar Caña",
+      "min": 6,
+      "pedir": 5,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t027",
+      "n": "Sirope Caramelo",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t028",
+      "n": "Sirope Orange Spritz",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t029",
+      "n": "Sirope Ginger",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t030",
+      "n": "Mixeur Mojito",
+      "min": 10,
+      "pedir": 9,
+      "dias": "AMBOS",
+      "nota": "Unidad: cajas",
+      "cajas": 0
+     },
+     {
+      "id": "t031",
+      "n": "Mixeur Piña Colada",
+      "min": 10,
+      "pedir": 9,
+      "dias": "AMBOS",
+      "nota": "Unidad: cajas",
+      "cajas": 0
+     },
+     {
+      "id": "t032",
+      "n": "Zumo Lima",
+      "min": 4,
+      "pedir": 3,
+      "dias": "AMBOS",
+      "nota": "Unidad: cajas",
+      "cajas": 0
+     },
+     {
+      "id": "t033",
+      "n": "Lea Perrin's",
+      "min": 2,
+      "pedir": 1,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t034",
+      "n": "Tabasco",
+      "min": 2,
+      "pedir": 1,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t035",
+      "n": "Bitter Scrappy Fire Water",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t036",
+      "n": "Angostura",
+      "min": 2,
+      "pedir": 1,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t037",
+      "n": "Bitter Limón",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t038",
+      "n": "Bitter Chocolate",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t039",
+      "n": "Bitter Ruibarbo",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t040",
+      "n": "Bitter Apio",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t041",
+      "n": "Tajín",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t042",
+      "n": "Clara Huevo",
+      "min": 3,
+      "pedir": 2,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     }
+    ]
+   },
+   {
+    "id": "ginbras",
+    "name": "GINBRAS",
+    "products": [
+     {
+      "id": "t043",
+      "n": "Bombay Sapphire",
+      "min": 12,
+      "pedir": 11,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t044",
+      "n": "Bowtie",
+      "min": 2,
+      "pedir": 1,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t045",
+      "n": "Bulldog",
+      "min": 3,
+      "pedir": 2,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t046",
+      "n": "Hendrick's",
+      "min": 6,
+      "pedir": 5,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t047",
+      "n": "Larios 12",
+      "min": 4,
+      "pedir": 3,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t048",
+      "n": "Larios Rose",
+      "min": 4,
+      "pedir": 3,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t049",
+      "n": "Rives 1880",
+      "min": 4,
+      "pedir": 3,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t050",
+      "n": "Rives Special",
+      "min": 4,
+      "pedir": 3,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t051",
+      "n": "Rives Exotica",
+      "min": 4,
+      "pedir": 3,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t052",
+      "n": "Rives Pink",
+      "min": 4,
+      "pedir": 3,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t053",
+      "n": "Tanqueray 0,0%",
+      "min": 4,
+      "pedir": 3,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t054",
+      "n": "Tanqueray Rangpur",
+      "min": 2,
+      "pedir": 1,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t055",
+      "n": "Bombay Sapphire Premier Cru",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t056",
+      "n": "Bombay Presse",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t057",
+      "n": "Bombay Bramble",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t058",
+      "n": "Bombay Sunset",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     }
+    ]
+   },
+   {
+    "id": "licores",
+    "name": "LICORES",
+    "products": [
+     {
+      "id": "t059",
+      "n": "Anís Castellana",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t060",
+      "n": "Borghetti",
+      "min": 2,
+      "pedir": 1,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t061",
+      "n": "Hierbas",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t062",
+      "n": "Amaretto",
+      "min": 2,
+      "pedir": 1,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t063",
+      "n": "Bailey's",
+      "min": 6,
+      "pedir": 5,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t064",
+      "n": "Elote",
+      "min": 0,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t065",
+      "n": "Miura",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t066",
+      "n": "Cachaça Capucana",
+      "min": 2,
+      "pedir": 1,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t067",
+      "n": "Pacharán",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t068",
+      "n": "Granadina sin",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t069",
+      "n": "Mora sin",
+      "min": 2,
+      "pedir": 1,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t070",
+      "n": "Melocotón sin",
+      "min": 2,
+      "pedir": 1,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t071",
+      "n": "Melocotón con",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t072",
+      "n": "Manzana sin",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t073",
+      "n": "Manzana con",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t074",
+      "n": "Limonchelo",
+      "min": 4,
+      "pedir": 3,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t075",
+      "n": "Jagermaster",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t076",
+      "n": "Flor de Sauco",
+      "min": 6,
+      "pedir": 5,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t077",
+      "n": "Cointreau",
+      "min": 2,
+      "pedir": 1,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t078",
+      "n": "Pisco Barsol",
+      "min": 3,
+      "pedir": 2,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t079",
+      "n": "Mezcal",
+      "min": 2,
+      "pedir": 1,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t080",
+      "n": "Italicus",
+      "min": 3,
+      "pedir": 2,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t081",
+      "n": "Passoa",
+      "min": 3,
+      "pedir": 2,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t082",
+      "n": "St-Germain",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t083",
+      "n": "Blue Curaçao Monin",
+      "min": 3,
+      "pedir": 2,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t084",
+      "n": "Montenegro",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t085",
+      "n": "Maraschino",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t086",
+      "n": "Supasawa",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     }
+    ]
+   },
+   {
+    "id": "rones",
+    "name": "RONES",
+    "products": [
+     {
+      "id": "t087",
+      "n": "Brugal Doble Reserva",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t088",
+      "n": "Brugal Añejo",
+      "min": 4,
+      "pedir": 3,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t089",
+      "n": "Brugal 1880",
+      "min": 2,
+      "pedir": 1,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t090",
+      "n": "Bacardi 8",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t091",
+      "n": "Bacardi Carta Negra",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t092",
+      "n": "Bacardi Carta Blanca",
+      "min": 12,
+      "pedir": 11,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t093",
+      "n": "Legendario",
+      "min": 6,
+      "pedir": 5,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t094",
+      "n": "Ron Miel",
+      "min": 2,
+      "pedir": 1,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t095",
+      "n": "Ron Coco",
+      "min": 3,
+      "pedir": 2,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t096",
+      "n": "Santa Teresa 1796",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t097",
+      "n": "Santa Teresa Gran Reserva",
+      "min": 4,
+      "pedir": 3,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t098",
+      "n": "Plantation Dark",
+      "min": 3,
+      "pedir": 2,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     }
+    ]
+   },
+   {
+    "id": "tequilas",
+    "name": "TEQUILAS",
+    "products": [
+     {
+      "id": "t099",
+      "n": "Cazadores Silver",
+      "min": 3,
+      "pedir": 2,
+      "dias": "AMBOS",
+      "nota": "Unidad: botellas",
+      "cajas": 0
+     },
+     {
+      "id": "t100",
+      "n": "Don Julio Blanco",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "Unidad: botellas",
+      "cajas": 0
+     },
+     {
+      "id": "t101",
+      "n": "Don Julio Reposado",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "Unidad: botellas",
+      "cajas": 0
+     },
+     {
+      "id": "t102",
+      "n": "Don Julio 1942",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "Unidad: botellas",
+      "cajas": 0
+     },
+     {
+      "id": "t103",
+      "n": "Patrón Silver",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "Unidad: botellas",
+      "cajas": 0
+     },
+     {
+      "id": "t104",
+      "n": "Patrón Reposado",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "Unidad: botellas",
+      "cajas": 0
+     },
+     {
+      "id": "t105",
+      "n": "Patrón Añejo",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "Unidad: botellas",
+      "cajas": 0
+     }
+    ]
+   },
+   {
+    "id": "vermut",
+    "name": "VERMUT",
+    "products": [
+     {
+      "id": "t106",
+      "n": "Martini Rojo",
+      "min": 3,
+      "pedir": 2,
+      "dias": "AMBOS",
+      "nota": "Unidad: botellas",
+      "cajas": 0
+     },
+     {
+      "id": "t107",
+      "n": "Martini Extra Dry",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "Unidad: botellas",
+      "cajas": 0
+     },
+     {
+      "id": "t108",
+      "n": "Martini Blanco",
+      "min": 2,
+      "pedir": 1,
+      "dias": "AMBOS",
+      "nota": "Unidad: botellas",
+      "cajas": 0
+     },
+     {
+      "id": "t109",
+      "n": "Martini Fiero",
+      "min": 6,
+      "pedir": 5,
+      "dias": "AMBOS",
+      "nota": "Unidad: botellas",
+      "cajas": 0
+     },
+     {
+      "id": "t110",
+      "n": "Martini Ambrato",
+      "min": 2,
+      "pedir": 1,
+      "dias": "AMBOS",
+      "nota": "Unidad: botellas",
+      "cajas": 0
+     },
+     {
+      "id": "t111",
+      "n": "Martini Rubino",
+      "min": 2,
+      "pedir": 1,
+      "dias": "AMBOS",
+      "nota": "Unidad: botellas",
+      "cajas": 0
+     },
+     {
+      "id": "t112",
+      "n": "Martini Vibrante",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "Unidad: botellas",
+      "cajas": 0
+     },
+     {
+      "id": "t113",
+      "n": "Martini Floreale",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "Unidad: botellas",
+      "cajas": 0
+     },
+     {
+      "id": "t114",
+      "n": "Campari",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "Unidad: botellas",
+      "cajas": 0
+     },
+     {
+      "id": "t115",
+      "n": "Aperol",
+      "min": 6,
+      "pedir": 5,
+      "dias": "AMBOS",
+      "nota": "Unidad: botellas",
+      "cajas": 0
+     }
+    ]
+   },
+   {
+    "id": "vinos-y-generosos",
+    "name": "VINOS Y GENEROSOS",
+    "products": [
+     {
+      "id": "t116",
+      "n": "Vino Blanco",
+      "min": 4,
+      "pedir": 3,
+      "dias": "AMBOS",
+      "nota": "Unidad: cajas",
+      "cajas": 0
+     },
+     {
+      "id": "t117",
+      "n": "Vino Tinto",
+      "min": 4,
+      "pedir": 3,
+      "dias": "AMBOS",
+      "nota": "Unidad: cajas",
+      "cajas": 0
+     },
+     {
+      "id": "t118",
+      "n": "Vino Rosado",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "Unidad: cajas",
+      "cajas": 0
+     },
+     {
+      "id": "t119",
+      "n": "Derby",
+      "min": 2,
+      "pedir": 1,
+      "dias": "AMBOS",
+      "nota": "Unidad: cajas",
+      "cajas": 0
+     },
+     {
+      "id": "t120",
+      "n": "Manzanilla 3/4",
+      "min": 6,
+      "pedir": 5,
+      "dias": "AMBOS",
+      "nota": "Unidad: botellas",
+      "cajas": 0
+     },
+     {
+      "id": "t121",
+      "n": "Alfonso",
+      "min": 2,
+      "pedir": 1,
+      "dias": "AMBOS",
+      "nota": "Unidad: botellas",
+      "cajas": 0
+     },
+     {
+      "id": "t122",
+      "n": "Canasta",
+      "min": 2,
+      "pedir": 1,
+      "dias": "AMBOS",
+      "nota": "Unidad: botellas",
+      "cajas": 0
+     },
+     {
+      "id": "t123",
+      "n": "Tío Pepe",
+      "min": 2,
+      "pedir": 1,
+      "dias": "AMBOS",
+      "nota": "Unidad: botellas",
+      "cajas": 0
+     },
+     {
+      "id": "t124",
+      "n": "Pedro Ximénez",
+      "min": 2,
+      "pedir": 1,
+      "dias": "AMBOS",
+      "nota": "Unidad: botellas",
+      "cajas": 0
+     },
+     {
+      "id": "t125",
+      "n": "Palo Cortado",
+      "min": 2,
+      "pedir": 1,
+      "dias": "AMBOS",
+      "nota": "Unidad: botellas",
+      "cajas": 0
+     }
+    ]
+   },
+   {
+    "id": "vodkas",
+    "name": "VODKAS",
+    "products": [
+     {
+      "id": "t126",
+      "n": "Ciroc Coconut",
+      "min": 3,
+      "pedir": 2,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t127",
+      "n": "Ciroc Red Berry",
+      "min": 3,
+      "pedir": 2,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t128",
+      "n": "Eristoff",
+      "min": 6,
+      "pedir": 5,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t129",
+      "n": "Moskovskaya",
+      "min": 4,
+      "pedir": 3,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     }
+    ]
+   },
+   {
+    "id": "whiskys",
+    "name": "WHISKY'S",
+    "products": [
+     {
+      "id": "t130",
+      "n": "Bulleit Bourbon",
+      "min": 2,
+      "pedir": 1,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t131",
+      "n": "Cardhu",
+      "min": 2,
+      "pedir": 1,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t132",
+      "n": "Cutty Sark",
+      "min": 6,
+      "pedir": 5,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t133",
+      "n": "DYC 8",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t134",
+      "n": "Maker's Mark",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t135",
+      "n": "J & B",
+      "min": 6,
+      "pedir": 5,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t136",
+      "n": "J. Walker Red",
+      "min": 8,
+      "pedir": 7,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t137",
+      "n": "Jim Beam",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t138",
+      "n": "White Label",
+      "min": 8,
+      "pedir": 7,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t139",
+      "n": "White Label 12 Años",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t140",
+      "n": "White Label 15 Años",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t141",
+      "n": "White Label 21 Años",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t142",
+      "n": "Macallan 12",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t143",
+      "n": "Macallan 15",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t144",
+      "n": "Macallan 18",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     }
+    ]
+   },
+   {
+    "id": "varios",
+    "name": "VARIOS",
+    "products": [
+     {
+      "id": "t145",
+      "n": "Servilletas Negras 20x20",
+      "min": 16,
+      "pedir": 15,
+      "dias": "AMBOS",
+      "nota": "Unidad: cajas",
+      "cajas": 0
+     },
+     {
+      "id": "t146",
+      "n": "Cañitas Mojitos",
+      "min": 8,
+      "pedir": 7,
+      "dias": "AMBOS",
+      "nota": "Unidad: cajas",
+      "cajas": 0
+     },
+     {
+      "id": "t147",
+      "n": "Palillos Cocktail",
+      "min": 2,
+      "pedir": 1,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t148",
+      "n": "Rollo Papel",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t149",
+      "n": "Film Transparente",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t150",
+      "n": "Lavavajillas Mano 3L",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t151",
+      "n": "Lavavajillas 3L",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t152",
+      "n": "Abrillantador 3L",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t153",
+      "n": "Guantes Talla S/M/L",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t154",
+      "n": "Cargas N2O Gas",
+      "min": 2,
+      "pedir": 1,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t155",
+      "n": "Picos Indiv.",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "Unidad: cajas",
+      "cajas": 0
+     },
+     {
+      "id": "t156",
+      "n": "Patatas Chip's",
+      "min": 2,
+      "pedir": 1,
+      "dias": "AMBOS",
+      "nota": "Unidad: cajas",
+      "cajas": 0
+     },
+     {
+      "id": "t157",
+      "n": "Aceitunas Bote Sin Hueso",
+      "min": 2,
+      "pedir": 1,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t158",
+      "n": "Miel Bote Kg",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t159",
+      "n": "Mermelada Bote Kg",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t160",
+      "n": "Palomitas",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t161",
+      "n": "Aceitunas Cubo",
+      "min": 2,
+      "pedir": 1,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t162",
+      "n": "Picos Granel",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t163",
+      "n": "Piononos",
+      "min": 40,
+      "pedir": 39,
+      "dias": "AMBOS",
+      "nota": "Unidad: cajas",
+      "cajas": 0
+     },
+     {
+      "id": "t164",
+      "n": "Patatas Lays 45G",
+      "min": 10,
+      "pedir": 9,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t165",
+      "n": "Aceitunas 280G",
+      "min": 12,
+      "pedir": 11,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     }
+    ]
+   },
+   {
+    "id": "aguas",
+    "name": "AGUAS",
+    "products": [
+     {
+      "id": "t166",
+      "n": "Agua 1/2 sin gas Aquabona",
+      "min": 5,
+      "pedir": 4,
+      "dias": "AMBOS",
+      "nota": "Unidad: cajas",
+      "cajas": 0
+     },
+     {
+      "id": "t167",
+      "n": "Agua 1/2 con gas Aquabona",
+      "min": 5,
+      "pedir": 4,
+      "dias": "AMBOS",
+      "nota": "Unidad: cajas",
+      "cajas": 0
+     }
+    ]
+   },
+   {
+    "id": "refrescos",
+    "name": "REFRESCOS",
+    "products": [
+     {
+      "id": "t168",
+      "n": "Royal Bliss Yuzu",
+      "min": 22,
+      "pedir": 21,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t169",
+      "n": "Royal Bliss Berry",
+      "min": 4,
+      "pedir": 3,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t170",
+      "n": "Royal Bliss Limón",
+      "min": 4,
+      "pedir": 3,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t171",
+      "n": "Royal Bliss Naranja",
+      "min": 2,
+      "pedir": 1,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t172",
+      "n": "Royal Bliss Soda",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t173",
+      "n": "Royal Bliss Ginger Ale",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t174",
+      "n": "Royal Bliss Pomelo",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t175",
+      "n": "Soda Pomelo",
+      "min": 2,
+      "pedir": 1,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t176",
+      "n": "Royal Bliss Ginger Beer",
+      "min": 2,
+      "pedir": 1,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t177",
+      "n": "Coca Cola",
+      "min": 12,
+      "pedir": 11,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t178",
+      "n": "Coca Cola Zero",
+      "min": 12,
+      "pedir": 11,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t179",
+      "n": "Sprite",
+      "min": 11,
+      "pedir": 10,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t180",
+      "n": "Fanta Limón",
+      "min": 8,
+      "pedir": 7,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t181",
+      "n": "Fanta Naranja",
+      "min": 10,
+      "pedir": 9,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t182",
+      "n": "Casera Limón",
+      "min": 12,
+      "pedir": 11,
+      "dias": "AMBOS",
+      "nota": "Unidad: botellas",
+      "cajas": 0
+     },
+     {
+      "id": "t183",
+      "n": "Aquarius Limón",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t184",
+      "n": "Limón&Nada 1L",
+      "min": 6,
+      "pedir": 5,
+      "dias": "AMBOS",
+      "nota": "Unidad: botellas",
+      "cajas": 0
+     },
+     {
+      "id": "t185",
+      "n": "Limón&Nada Botellín",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t186",
+      "n": "Fuzetea",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t187",
+      "n": "Monster",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t188",
+      "n": "Tinto de Verano",
+      "min": 2,
+      "pedir": 1,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     }
+    ]
+   },
+   {
+    "id": "zumos",
+    "name": "ZUMOS",
+    "products": [
+     {
+      "id": "t189",
+      "n": "Zumo de Naranja 1L",
+      "min": 6,
+      "pedir": 5,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t190",
+      "n": "Zumo de Piña 1L",
+      "min": 24,
+      "pedir": 23,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t191",
+      "n": "Zumo Arándanos 1L",
+      "min": 6,
+      "pedir": 5,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t192",
+      "n": "Zumo Manzana 1L",
+      "min": 6,
+      "pedir": 5,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t193",
+      "n": "Zumo Tomate 20 CL",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "Unidad: paquetes",
+      "cajas": 0
+     },
+     {
+      "id": "t194",
+      "n": "Zumo Naranja 20 CL",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "Unidad: paquetes",
+      "cajas": 0
+     },
+     {
+      "id": "t195",
+      "n": "Zumo Melocotón 20 CL",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "Unidad: paquetes",
+      "cajas": 0
+     },
+     {
+      "id": "t196",
+      "n": "Zumo Piña 20 CL",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "Unidad: paquetes",
+      "cajas": 0
+     }
+    ]
+   },
+   {
+    "id": "comidas",
+    "name": "COMIDAS",
+    "products": [
+     {
+      "id": "t197",
+      "n": "Jamón 100GR",
+      "min": 10,
+      "pedir": 9,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t198",
+      "n": "Jamón 50GR",
+      "min": 10,
+      "pedir": 9,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t199",
+      "n": "Queso Variado 240GR",
+      "min": 10,
+      "pedir": 9,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t200",
+      "n": "Queso Variado 120GR",
+      "min": 10,
+      "pedir": 9,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     }
+    ]
+   },
+   {
+    "id": "cafe",
+    "name": "CAFÉ",
+    "products": [
+     {
+      "id": "t201",
+      "n": "Lata Café en Grano",
+      "min": 2,
+      "pedir": 1,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t202",
+      "n": "Descafeinado en Grano Kg",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t203",
+      "n": "Sobres Descafeinado",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t204",
+      "n": "Sacarina",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t205",
+      "n": "Azúcar Blanco Sobres",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t206",
+      "n": "Azúcar Moreno Sobres",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t207",
+      "n": "Leche Hostelería 1,5L",
+      "min": 16,
+      "pedir": 15,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t208",
+      "n": "Leche Condensada Bote",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t209",
+      "n": "Leche de Soja",
+      "min": 12,
+      "pedir": 11,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t210",
+      "n": "Leche Sin Lactosa",
+      "min": 12,
+      "pedir": 11,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t211",
+      "n": "Canela en Rama",
+      "min": 2,
+      "pedir": 1,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t212",
+      "n": "Nata Spray",
+      "min": 9,
+      "pedir": 8,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t213",
+      "n": "Colacao 50 Sobres",
+      "min": 1,
+      "pedir": null,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     }
+    ]
+   },
+   {
+    "id": "te-e-infusiones",
+    "name": "TÉ, INFUSIONES",
+    "products": [
+     {
+      "id": "t214",
+      "n": "Inf. China Mai Feng",
+      "min": 10,
+      "pedir": 9,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t215",
+      "n": "Inf. Earl Grey Luxus",
+      "min": 10,
+      "pedir": 9,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t216",
+      "n": "Inf. Jengibre Limón",
+      "min": 10,
+      "pedir": 9,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t217",
+      "n": "Inf. White Satin - Té Blanco",
+      "min": 10,
+      "pedir": 9,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t218",
+      "n": "Inf. Manhattan Rooibos",
+      "min": 10,
+      "pedir": 9,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t219",
+      "n": "Inf. Cosmic Fruit Tea",
+      "min": 10,
+      "pedir": 9,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t220",
+      "n": "Inf. Calexico",
+      "min": 10,
+      "pedir": 9,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t221",
+      "n": "Inf. Bang-Kok",
+      "min": 10,
+      "pedir": 9,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t222",
+      "n": "Inf. Mint Splash",
+      "min": 10,
+      "pedir": 9,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t223",
+      "n": "Inf. Tila Night",
+      "min": 10,
+      "pedir": 9,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t224",
+      "n": "Inf. Rojo-Pu-Erh",
+      "min": 10,
+      "pedir": 9,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     },
+     {
+      "id": "t225",
+      "n": "Inf. Manzanilla de Croacia",
+      "min": 10,
+      "pedir": 9,
+      "dias": "AMBOS",
+      "nota": "",
+      "cajas": 0
+     }
+    ]
+   }
+  ]
  }
 ];
 
@@ -2664,7 +4809,234 @@ var DEFAULT_DATA = [
    ============================================================ */
 'use strict';
 
-var APP_VERSION = '2.1';
+
+var TERRAZA_INICIAL = {
+ "t001": 4,
+ "t002": 2,
+ "t003": 1,
+ "t004": 1,
+ "t005": 1,
+ "t006": 1,
+ "t007": 12,
+ "t008": 5,
+ "t009": 5,
+ "t010": 1,
+ "t011": 1,
+ "t012": 3,
+ "t013": 3,
+ "t014": 1,
+ "t015": 1,
+ "t016": 1,
+ "t017": 6,
+ "t018": 6,
+ "t019": 6,
+ "t020": 1,
+ "t021": 2,
+ "t022": 1,
+ "t023": 1,
+ "t024": 1,
+ "t025": 1,
+ "t026": 6,
+ "t027": 1,
+ "t028": 1,
+ "t029": 1,
+ "t030": 10,
+ "t031": 10,
+ "t032": 4,
+ "t033": 2,
+ "t034": 2,
+ "t035": 1,
+ "t036": 2,
+ "t037": 1,
+ "t038": 1,
+ "t039": 1,
+ "t040": 1,
+ "t041": 1,
+ "t042": 3,
+ "t043": 6,
+ "t044": 2,
+ "t045": 3,
+ "t046": 6,
+ "t047": 4,
+ "t048": 4,
+ "t049": 4,
+ "t050": 4,
+ "t051": 4,
+ "t052": 4,
+ "t053": 4,
+ "t054": 2,
+ "t055": 1,
+ "t056": 1,
+ "t057": 1,
+ "t058": 1,
+ "t059": 1,
+ "t060": 2,
+ "t061": 1,
+ "t062": 2,
+ "t063": 6,
+ "t065": 1,
+ "t066": 2,
+ "t067": 1,
+ "t068": 1,
+ "t069": 2,
+ "t070": 2,
+ "t071": 1,
+ "t072": 1,
+ "t073": 1,
+ "t074": 4,
+ "t075": 1,
+ "t076": 6,
+ "t077": 2,
+ "t078": 3,
+ "t079": 2,
+ "t080": 3,
+ "t081": 3,
+ "t082": 1,
+ "t083": 3,
+ "t084": 1,
+ "t085": 1,
+ "t086": 1,
+ "t087": 1,
+ "t088": 4,
+ "t089": 2,
+ "t090": 1,
+ "t091": 1,
+ "t092": 12,
+ "t093": 6,
+ "t094": 2,
+ "t095": 3,
+ "t096": 1,
+ "t097": 4,
+ "t098": 3,
+ "t099": 3,
+ "t100": 1,
+ "t101": 1,
+ "t102": 1,
+ "t103": 1,
+ "t104": 1,
+ "t105": 1,
+ "t106": 3,
+ "t107": 1,
+ "t108": 2,
+ "t109": 6,
+ "t110": 2,
+ "t111": 2,
+ "t112": 1,
+ "t113": 1,
+ "t114": 1,
+ "t115": 6,
+ "t116": 4,
+ "t117": 4,
+ "t118": 1,
+ "t119": 2,
+ "t120": 6,
+ "t121": 2,
+ "t122": 2,
+ "t123": 2,
+ "t124": 2,
+ "t125": 2,
+ "t126": 3,
+ "t127": 3,
+ "t128": 6,
+ "t129": 4,
+ "t130": 2,
+ "t131": 1,
+ "t132": 6,
+ "t133": 1,
+ "t134": 1,
+ "t135": 6,
+ "t136": 8,
+ "t137": 1,
+ "t138": 8,
+ "t139": 1,
+ "t140": 1,
+ "t141": 1,
+ "t142": 1,
+ "t143": 1,
+ "t144": 1,
+ "t145": 8,
+ "t146": 8,
+ "t147": 2,
+ "t148": 1,
+ "t149": 1,
+ "t150": 1,
+ "t151": 1,
+ "t152": 1,
+ "t153": 1,
+ "t154": 2,
+ "t155": 1,
+ "t156": 2,
+ "t157": 1,
+ "t158": 1,
+ "t159": 1,
+ "t160": 1,
+ "t161": 1,
+ "t162": 1,
+ "t163": 40,
+ "t164": 10,
+ "t165": 12,
+ "t166": 5,
+ "t167": 5,
+ "t168": 16,
+ "t169": 2,
+ "t170": 2,
+ "t171": 2,
+ "t172": 1,
+ "t173": 1,
+ "t174": 1,
+ "t175": 1,
+ "t176": 2,
+ "t177": 8,
+ "t178": 8,
+ "t179": 8,
+ "t180": 6,
+ "t181": 6,
+ "t182": 12,
+ "t183": 1,
+ "t184": 6,
+ "t185": 1,
+ "t186": 1,
+ "t187": 1,
+ "t188": 2,
+ "t189": 6,
+ "t190": 24,
+ "t191": 6,
+ "t192": 6,
+ "t193": 1,
+ "t194": 1,
+ "t195": 1,
+ "t196": 1,
+ "t197": 10,
+ "t198": 10,
+ "t199": 10,
+ "t200": 10,
+ "t201": 2,
+ "t202": 1,
+ "t203": 1,
+ "t204": 1,
+ "t205": 1,
+ "t206": 1,
+ "t207": 16,
+ "t208": 1,
+ "t209": 6,
+ "t210": 6,
+ "t211": 2,
+ "t212": 6,
+ "t213": 1,
+ "t214": 10,
+ "t215": 10,
+ "t216": 10,
+ "t217": 10,
+ "t218": 10,
+ "t219": 10,
+ "t220": 10,
+ "t221": 10,
+ "t222": 10,
+ "t223": 10,
+ "t224": 10,
+ "t225": 10
+};
+var APP_VERSION = '2.2';
 var LS_CAT = 'dm_inv_v2_catalogo';
 var LS_VAL = 'dm_inv_v2_valores';
 var LS_META = 'dm_inv_v2_meta';
@@ -2835,6 +5207,37 @@ function saveValues() {
 function saveMeta() {
   try { localStorage.setItem(LS_META, JSON.stringify(state.meta)); } catch (e) {}
 }
+
+function ensureTerraza() {
+  var def = null, i;
+  for (i = 0; i < DEFAULT_DATA.length; i++) {
+    if (DEFAULT_DATA[i] && DEFAULT_DATA[i].id === 'terraza') { def = DEFAULT_DATA[i]; break; }
+  }
+  if (!def) return;
+  var tiene = state.catalog.some(function (l) { return l.id === 'terraza'; });
+  if (!tiene) {
+    state.catalog.push(clone(def));
+    saveCatalog();
+  }
+  var flag = null;
+  try { flag = localStorage.getItem('dm_inv_terraza_seed'); } catch (e) {}
+  if (flag !== '1' && typeof TERRAZA_INICIAL === 'object') {
+    var loc = null;
+    for (i = 0; i < state.catalog.length; i++) if (state.catalog[i].id === 'terraza') loc = state.catalog[i];
+    if (loc) {
+      loc.sections.forEach(function (s) {
+        s.products.forEach(function (p) {
+          if (TERRAZA_INICIAL.hasOwnProperty(p.id)) {
+            state.values['terraza|' + s.id + '|' + p.id] = TERRAZA_INICIAL[p.id];
+          }
+        });
+      });
+      saveValues();
+    }
+    try { localStorage.setItem('dm_inv_terraza_seed', '1'); } catch (e) {}
+  }
+}
+
 function loadAll() {
   state.catalog = clone(DEFAULT_DATA);
   try {
@@ -2854,6 +5257,7 @@ function loadAll() {
   } catch (e) {}
   /* aplica renombres una sola vez y guarda */
   if (migrarCatalog(state.catalog)) saveCatalog();
+  ensureTerraza();
 }
 
 /* Reconstruye un catálogo válido a partir de datos externos (backup o localStorage) */
@@ -3467,6 +5871,7 @@ function importBackup(input) {
       if (payload.evento && Array.isArray(payload.evento)) { eventoItems = payload.evento.map(function (x) { return { n: String(x && x.n || ''), q: String(x && x.q || '') }; }); eventoGuardar(); }
       if (!state.catalog.some(function (l) { return l.id === state.loc; })) state.loc = state.catalog[0].id;
       saveCatalog(); saveValues(); saveMeta();
+      ensureTerraza();
       renderAll();
       toast('Copia restaurada');
     });
